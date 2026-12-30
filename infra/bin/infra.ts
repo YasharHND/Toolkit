@@ -4,8 +4,12 @@ import { ToolkitStack } from '../lib/toolkit-stack';
 
 const app = new cdk.App();
 
+// London (eu-west-2), like Ink and Split. me-central-1 (UAE) and me-south-1
+// (Bahrain) avoided after recent incidents. Only the CloudFront certificate
+// lives in us-east-1.
+const region = 'eu-west-2';
+
 // Environment variables
-const region = process.env.AWS_REGION;
 const account = process.env.AWS_ACCOUNT;
 const domainName = process.env.DOMAIN_NAME;
 const certificateArn = process.env.CERTIFICATE_ARN;
@@ -14,7 +18,6 @@ const hostedZoneName = process.env.HOSTED_ZONE_NAME;
 
 // Validate required environment variables
 const requiredEnvVars = {
-  AWS_REGION: region,
   AWS_ACCOUNT: account,
   DOMAIN_NAME: domainName,
   CERTIFICATE_ARN: certificateArn,

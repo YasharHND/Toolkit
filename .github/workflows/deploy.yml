@@ -35,11 +35,10 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
+          aws-region: eu-west-2
 
       - run: pnpm infra:deploy
         env:
-          AWS_REGION: ${{ vars.AWS_REGION }}
           AWS_ACCOUNT: ${{ vars.AWS_ACCOUNT }}
           DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
           CERTIFICATE_ARN: ${{ vars.CERTIFICATE_ARN }}
