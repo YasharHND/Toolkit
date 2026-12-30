@@ -22,9 +22,11 @@ export class ToolkitStack extends cdk.Stack {
 
     const { domainName, certificateArn, hostedZoneId, hostedZoneName } = props;
 
-    // S3 bucket for hosting the static website
+    // S3 bucket for hosting the static website. The region suffix keeps the
+    // name unique per region: S3 blocks reusing a deleted bucket's name in a
+    // different region for a while, which stalled the move to London.
     const websiteBucket = new s3.Bucket(this, 'WebsiteBucket', {
-      bucketName: `${domainName.replace(/\./g, '-')}-website`,
+      bucketName: `${domainName.replace(/\./g, '-')}-website-${this.region}`,
       removalPolicy: cdk.RemovalPolicy.DESTROY,
       autoDeleteObjects: true,
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
